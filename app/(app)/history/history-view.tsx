@@ -12,7 +12,7 @@ import { getNotes } from "@/lib/actions/notes"
 import { NoteCard } from "@/components/note-card"
 import { NoteDialog } from "@/components/note-dialog"
 import { useNoteActions } from "@/lib/hooks/use-note-actions"
-import { groupNotesByDate } from "@/lib/utils/group-notes"
+import { useNotesByDay } from "@/lib/utils/group-notes"
 import type { Tag } from "@/lib/grpc/client"
 import type { Note } from "@/lib/types"
 
@@ -30,7 +30,7 @@ export function HistoryView({ initialNotes, initialTotal, initialTags }: History
   const hasLoadedMoreRef = useRef(false)
 
   const allTags = initialTags.map((t) => t.name)
-  const groupedNotes = groupNotesByDate(notes)
+  const groupedNotes = useNotesByDay(notes)
   const hasMore = notes.length < total
 
   const {

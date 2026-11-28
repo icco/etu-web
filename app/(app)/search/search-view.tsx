@@ -6,7 +6,7 @@ import { NoteCard } from "@/components/note-card"
 import { NoteDialog } from "@/components/note-dialog"
 import { NavSearch } from "@/components/nav-search"
 import { useNoteActions } from "@/lib/hooks/use-note-actions"
-import { groupNotesByDate } from "@/lib/utils/group-notes"
+import { useNotesByDay } from "@/lib/utils/group-notes"
 import type { Tag } from "@/lib/grpc/client"
 import type { Note } from "@/lib/types"
 
@@ -19,7 +19,7 @@ interface SearchViewProps {
 export function SearchView({ initialNotes, initialTags, query }: SearchViewProps) {
   const notes = initialNotes
   const allTags = initialTags.map((t) => t.name)
-  const groupedNotes = groupNotesByDate(notes)
+  const groupedNotes = useNotesByDay(notes)
 
   const {
     dialogOpen,
