@@ -1,5 +1,8 @@
 import { z } from "zod"
 
+// Zod probes for eval support with Function(""), which the strict CSP reports as a violation.
+z.config({ jitless: true })
+
 export const publicFunnelEvent = z.enum(["landing_view", "pricing_view", "register_view"])
 export const funnelEvent = z.enum([...publicFunnelEvent.options, "registration_success", "checkout_success"])
 export type FunnelEvent = z.infer<typeof funnelEvent>
