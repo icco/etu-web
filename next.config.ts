@@ -27,14 +27,6 @@ const reportingHeaders = [
   },
 ]
 
-const isDev = process.env.NODE_ENV !== 'production'
-
-// React dev mode and Next.js Turbopack HMR both need eval() at runtime.
-// Production never uses eval, so the looser script-src is dev-only.
-const scriptSrc = isDev
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-  : "script-src 'self' 'unsafe-inline'"
-
 const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -42,23 +34,6 @@ const securityHeaders = [
   {
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=()',
-  },
-  {
-    key: 'Content-Security-Policy',
-    value: [
-      "default-src 'self'",
-      scriptSrc,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: blob: https:",
-      "media-src 'self' blob: https://storage.googleapis.com",
-      "connect-src 'self' https://reportd.natwelch.com",
-      "frame-ancestors 'none'",
-      "object-src 'none'",
-      "base-uri 'self'",
-      `report-uri ${REPORT_URI}`,
-      'report-to default',
-    ].join('; '),
   },
 ]
 
