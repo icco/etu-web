@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 import { Toaster } from "sonner"
 import { Footer } from "@icco/react-common/Footer"
 import { ThemeProvider } from "@icco/react-common/ThemeProvider"
@@ -22,11 +23,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: siteTitle, description: siteDescription },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -38,7 +40,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-base-200 antialiased">
-        <ThemeProvider>
+        <ThemeProvider nonce={nonce}>
           <WebVitals analyticsPath="/analytics/etu-web" />
           <FunnelAnalytics />
           {children}
