@@ -66,6 +66,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         logger.warn({ err: error }, "auth: unknown action")
         return
       }
+      // Probes calling a provider endpoint it does not support, such as GET /api/auth/callback/credentials.
+      if (
+        error instanceof AuthError
+          ? error.type === "InvalidProvider"
+          : error?.name === "InvalidProvider"
+      ) {
+        logger.warn({ err: error }, "auth: invalid provider")
+        return
+      }
       logger.error({ err: error }, "auth error")
     },
     warn(code) {
