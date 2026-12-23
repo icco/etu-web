@@ -2,6 +2,10 @@ import pino from "pino"
 
 const logger = pino({
   level: process.env.LOG_LEVEL || "info",
+  // Loki cannot map numeric levels and falls back to scanning the line for "err".
+  formatters: {
+    level: (label) => ({ level: label }),
+  },
   serializers: {
     // Ensure errors logged as { error } or { err } are properly serialized
     error: pino.stdSerializers.err,
