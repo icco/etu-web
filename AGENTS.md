@@ -9,7 +9,7 @@ Next.js 16 (App Router) web client for Etu. Talks via Connect RPC to `etu-backen
 
 ## Commands
 
-Use pnpm (`pnpm@11.2.2`, Node >= 26):
+Use pnpm (`pnpm@12.31.0`, Node >= 26):
 - `pnpm dev` — Start dev server (http://localhost:3000)
 - `pnpm build` — Build production bundle
 - `pnpm start` — Run production server
