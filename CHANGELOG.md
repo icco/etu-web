@@ -1,3 +1,13 @@
+## [1.1.0](https://github.com/icco/etu-web/compare/v1.0.0...v1.1.0) (2026-12-29)
+
+### Features
+
+* replace logo and favicon with new etu mark ([#288](https://github.com/icco/etu-web/issues/288)) ([3fcd530](https://github.com/icco/etu-web/commit/3fcd530a19317577d0383b49edc6f510dd1234ab))
+
+### Miscellaneous Chores
+
+* update e2e screenshots ([c61223b](https://github.com/icco/etu-web/commit/c61223b5707f1c42d4ae43e6b0497999e64d5bdd))
+
 ## 1.0.0 (2026-12-28)
 
 ### Features
